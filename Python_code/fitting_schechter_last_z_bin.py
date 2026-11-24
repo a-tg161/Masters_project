@@ -358,7 +358,10 @@ def fit_smf_mcmc_last_bin(corner_path, x_in, y_in, alpha_samples, log_mstar_samp
     phistar_samples = flat_samples[:, 0]
     # ------------------------------------------------------ intrinsic scatter was a parameter here but we are fitting to a histogram
 
-    models = schechter_function((x_range - xp), alpha_samples[:, np.newaxis], log_mstar_samples[:, np.newaxis], phistar_samples[:, np.newaxis])
+    alpha_med_arr = np.full(len(phistar_samples), alpha_med)
+    log_mstar_med_arr = np.full(len(phistar_samples), log_mstar_med)
+
+    models = schechter_function((x_range - xp), alpha_med_arr[:, np.newaxis], log_mstar_med_arr[:, np.newaxis], phistar_samples[:, np.newaxis])
 
     phistar_med = np.median(flat_samples, axis=0)
 
@@ -366,12 +369,6 @@ def fit_smf_mcmc_last_bin(corner_path, x_in, y_in, alpha_samples, log_mstar_samp
     lower_bound = np.percentile(models, 16, axis=0)
     med_bound = np.percentile(models, 50, axis=0)
     upper_bound = np.percentile(models, 84, axis=0)
-
-    corner_plot_samples = np.empty((len(flat_samples), 3))
-    for i in range(len(phistar_samples)):
-        corner_plot_samples[i,0] = alpha_samples[i]
-        corner_plot_samples[i,1] = log_mstar_samples[i]
-        corner_plot_samples[i,2] = phistar_samples[i]
 
     # --- Step 5: Visualization ---
     if plot:
@@ -390,8 +387,8 @@ def fit_smf_mcmc_last_bin(corner_path, x_in, y_in, alpha_samples, log_mstar_samp
         plt.show()
         """
         print("No corner plot because it doesn't work for some reason.")
-        labels = [r"alpha $\alpha$", r"$\log_{10}(M_\star)$", r"$\log_{10}(\phi_\star)$"]
-        # corner.corner(corner_plot_samples, labels=labels, truths=[alpha_med, log_mstar_med, phistar_med], show_titles=True)
+        # labels = [r"$\log_{10}(\phi_\star)$"]
+        # corner.corner(phistar_samples, labels=labels, truths=[phistar_med], show_titles=True)
         # plt.savefig(corner_path, dpi=150)
         # plt.show()
 
