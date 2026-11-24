@@ -385,8 +385,11 @@ def fit_smf_mcmc_schechter(corner_path, x_in, y_in, x_err=None, y_err=None, x_pi
     print(rf"Reduced chi squared = {red_chi2:.3f}")
 
     results = {
+        "alpha_samples": alpha_samples,
         "alpha_median": alpha_med,
+        "mstar_samples": mstar_samples,
         "mstar_median": mstar_med,
+        "phistar_samples": phistar_samples, 
         "phistar_median": phistar_med,
         "lower_bound": lower_bound,
         "med_bound": med_bound,
